@@ -29,16 +29,12 @@
           title: Services
           sites:
             - title: Home Assistant
-              url: https://homeassistant.home.lab
+              url: http://homeassistant.fritz.box
               icon: si:homeassistant
               allow-insecure: true
-            - title: Nextcloud
-              url: https://nextcloud.home.lab
-              icon: si:nextcloud
-              allow-insecure: true
-            - title: Vaultwarden
-              url: https://vaultwarden.home.lab
-              icon: si:vaultwarden
+            - title: Gitea
+              url: /gitea/
+              icon: si:gitea
               allow-insecure: true
 
         - type: server-stats

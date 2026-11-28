@@ -1,5 +1,9 @@
 {$DOMAIN} {
-  reverse_proxy glance:8080
+  import /etc/caddy/apps/*.caddy
+
+  handle {
+    reverse_proxy glance:8080
+  }
 }
 
 http://{$DOMAIN} {
@@ -9,6 +13,7 @@ http://{$DOMAIN} {
     header Content-Disposition "attachment; filename=ca.crt"
     file_server
   }
+  
   handle {
     redir https://{host}{uri}
   }

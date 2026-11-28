@@ -1,0 +1,22 @@
+services:
+  gitea:
+    image: docker.gitea.com/gitea:28.4.0
+    container_name: gitea
+    restart: unless-stopped
+    environment:
+      USER_UID: 1000
+      USER_GID: 1000
+      TZ: ${TZ}
+      GITEA__server__DOMAIN: ${DOMAIN}
+      GITEA__server__ROOT_URL: https://${DOMAIN}/gitea/
+      GITEA__server__SSH_DOMAIN: ${DOMAIN}
+      GITEA__server__SSH_PORT: 2222
+    volumes:
+      - ${DATA_DIR}/gitea:/data
+    ports:
+      - "2222:22"
+    networks: [ proxy ]
+
+networks:
+  proxy:
+    external: true

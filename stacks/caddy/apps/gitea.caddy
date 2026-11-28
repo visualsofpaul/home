@@ -1,0 +1,6 @@
+redir /gitea /gitea/
+
+handle /gitea/* {
+  uri strip_prefix /gitea
+  reverse_proxy gitea:3000
+}

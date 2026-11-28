@@ -10,10 +10,10 @@ services:
       DOMAIN: ${DOMAIN}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
-      - ./sites/:/etc/caddy/sites/:ro
+      - ./apps/:/etc/caddy/apps/:ro
       - ${DATA_DIR}/caddy/data:/data
       - ${DATA_DIR}/caddy/config:/config
-    networks: [proxy]
+    networks: [ proxy ]
 
 networks:
   proxy:

@@ -3,4 +3,4 @@
   skip_install_trust
 }
 
-import /etc/caddy/sites/*.caddy
+import /etc/caddy/apps/*.caddy
