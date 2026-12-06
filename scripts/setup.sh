@@ -13,18 +13,18 @@ SUFFIX="fritz.box"
 # Install Docker and Docker Compose if not already installed
 curl -fsSL "$RAW/scripts/bootstrap.sh" | bash
 
-# Create the destination directory and download the compose.yml and stacks files
+# Download compose.yml and stacks
 mkdir -p "$DEST" && cd "$DEST"
 curl -fsSL "https://codeload.github.com/$REPO/tar.gz/refs/heads/main" \
   | tar -xz --strip-components=1 --wildcards '*/compose.yml' '*/stacks/*'
 
-# Set up the hostname and the .env file if it doesn't exist
+# Set hostname and create .env if it doesn't exist
 if [[ ! -e .env ]]; then
-  read -rp "Hostname [$(hostname)]: " NAME
+  read -rp "Hostname [$(hostname)]: " NAME </dev/tty
   curl -fsSL "$RAW/scripts/hostname.sh" | bash -s -- "${NAME:-$(hostname)}"
   HOST="$(hostname)"
 
-  read -rp "Data directory [/srv/data]: " DATA_DIR
+  read -rp "Data directory [/srv/data]: " DATA_DIR </dev/tty
   cat > .env <<ENV
 DOMAIN=$HOST.$SUFFIX
 DATA_DIR=${DATA_DIR:-/srv/data}
@@ -33,8 +33,10 @@ ENV
   chmod 600 .env
 fi
 
-# Load the environment variables and create the data directory for Gitea
-set -a; . ./.env; set +a
+# Read the values without executing the file
+DOMAIN="$(grep -m1 '^DOMAIN=' .env | cut -d= -f2-)"
+DATA_DIR="$(grep -m1 '^DATA_DIR=' .env | cut -d= -f2-)"
+
 mkdir -p "$DATA_DIR/gitea"
 chown 1000:1000 "$DATA_DIR/gitea"
 
