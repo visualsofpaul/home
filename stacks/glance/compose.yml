@@ -6,10 +6,12 @@ services:
     environment:
       DOMAIN: ${DOMAIN}
       TZ: ${TZ}
+    ports:
+      - "8080:8080"
     volumes:
       - ./config:/app/config
       - ./assets:/app/assets
-    networks: [proxy]
+    networks: [ proxy ]
 
 networks:
   proxy:

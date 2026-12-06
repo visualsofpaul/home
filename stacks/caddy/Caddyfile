@@ -3,4 +3,20 @@
   skip_install_trust
 }
 
-import /etc/caddy/apps/*.caddy
+{$DOMAIN} {
+  import /etc/caddy/apps/*.caddy
+}
+
+http://{$DOMAIN} {
+  handle /ca.crt {
+    root * /data/caddy/pki/authorities/local
+    rewrite * /root.crt
+    header Content-Type application/x-x509-ca-cert
+    header Content-Disposition "attachment; filename=ca.crt"
+    file_server
+  }
+
+  handle {
+    redir https://{host}{uri}
+  }
+}
