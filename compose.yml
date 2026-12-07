@@ -7,3 +7,5 @@ include:
     env_file: .env
   - path: stacks/forgejo/compose.yml
     env_file: .env
+  - path: stacks/vaultwarden/compose.yml
+    env_file: .env
