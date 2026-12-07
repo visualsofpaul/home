@@ -1,6 +1,5 @@
 redir /vaultwarden /vaultwarden/
 
 handle /vaultwarden/* {
-  uri strip_prefix /vaultwarden
   reverse_proxy vaultwarden:80
 }
