@@ -11,7 +11,7 @@ services:
     environment:
       DOMAIN: "${DOMAIN}/vaultwarden"
     volumes:
-      - ./vw-data/:/data/
+      - ${DATA_DIR}/vaultwarden/:/data/
     ports:
       - 127.0.0.1:8000:80
     networks: [ proxy ]

@@ -39,6 +39,8 @@ DATA_DIR="$(grep -m1 '^DATA_DIR=' .env | cut -d= -f2-)"
 
 mkdir -p "$DATA_DIR/forgejo"
 chown 1000:1000 "$DATA_DIR/forgejo"
+mkdir -p /srv/data/vaultwarden
+chown 1000:1000 /srv/data/vaultwarden
 
 # Create the Docker network and start the containers
 docker network create proxy 2>/dev/null || true
