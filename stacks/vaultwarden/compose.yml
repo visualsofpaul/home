@@ -9,7 +9,7 @@ services:
     container_name: vaultwarden
     restart: unless-stopped
     environment:
-      DOMAIN: "${DOMAIN}/vaultwarden"
+      DOMAIN: "https://${DOMAIN}/vaultwarden"
     volumes:
       - ${DATA_DIR}/vaultwarden/:/data/
     ports:
