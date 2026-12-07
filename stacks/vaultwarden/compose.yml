@@ -1,0 +1,21 @@
+services:
+  vaultwarden:
+    image: vaultwarden/server:latest
+    labels:
+      glance.name: Vaultwarden
+      glance.icon: si:vaultwarden
+      glance.url: /vaultwarden/
+      glance.description: Password manager
+    container_name: vaultwarden
+    restart: unless-stopped
+    environment:
+      DOMAIN: "${DOMAIN}/vaultwarden"
+    volumes:
+      - ./vw-data/:/data/
+    ports:
+      - 127.0.0.1:8000:80
+    networks: [ proxy ]
+
+networks:
+  proxy:
+    external: true
