@@ -1,6 +1,10 @@
 services:
   glance:
     image: glanceapp/glance:v0.8.8
+    labels:
+      glance.name: Gance
+      glance.icon: si:glance
+      glance.description: Dashboard
     container_name: glance
     restart: unless-stopped
     environment:

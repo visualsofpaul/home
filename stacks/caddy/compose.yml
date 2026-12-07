@@ -1,6 +1,10 @@
 services:
   caddy:
     image: caddy:2
+    labels:
+      glance.name: Caddy
+      glance.icon: si:caddy
+      glance.description: Reverse proxy
     container_name: caddy
     restart: unless-stopped
     ports:

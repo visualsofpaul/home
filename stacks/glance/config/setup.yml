@@ -1,0 +1,10 @@
+- name: Home
+  columns:
+    - size: full
+      widgets:
+        - type: bookmarks
+          groups:
+            - title: Tools
+              links:
+                - title: Download CA Cert
+                  url: http://${DOMAIN}/ca.crt

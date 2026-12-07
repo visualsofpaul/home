@@ -12,10 +12,3 @@
               mountpoints:
                 "/":
                   hide: false
-
-        - type: bookmarks
-          groups:
-            - title: Tools
-              links:
-                - title: Download CA Cert
-                  url: http://${DOMAIN}/ca.crt
