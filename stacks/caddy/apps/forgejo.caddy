@@ -1,0 +1,6 @@
+redir /forgejo /forgejo/
+
+handle /forgejo/* {
+  uri strip_prefix /forgejo
+  reverse_proxy forgejo:3000
+}

@@ -37,8 +37,8 @@ fi
 DOMAIN="$(grep -m1 '^DOMAIN=' .env | cut -d= -f2-)"
 DATA_DIR="$(grep -m1 '^DATA_DIR=' .env | cut -d= -f2-)"
 
-mkdir -p "$DATA_DIR/gitea"
-chown 1000:1000 "$DATA_DIR/gitea"
+mkdir -p "$DATA_DIR/forgejo"
+chown 1000:1000 "$DATA_DIR/forgejo"
 
 # Create the Docker network and start the containers
 docker network create proxy 2>/dev/null || true

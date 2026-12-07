@@ -11,6 +11,7 @@ services:
     volumes:
       - ./config:/app/config
       - ./assets:/app/assets
+      - /var/run/docker.sock:/var/run/docker.sock
     networks: [ proxy ]
 
 networks:
